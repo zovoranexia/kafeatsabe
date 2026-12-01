@@ -60,6 +60,7 @@ services:
       REFRESH_TTL_DAYS: ${REFRESH_TTL_DAYS:-7}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       UPLOAD_DIR: /app/uploads
+      SEED_ON_START: ${SEED_ON_START:-false}
       SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@cafeatsabe.local}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
       SEED_ADMIN_NAME: ${SEED_ADMIN_NAME:-Kafe Atsabe Admin}
