@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+/* `cream` follows --stage-bg, which the locale layout sets to the colour auto-detected from the video frames,
+   so every panel, the navbar and the footer-less page background melt seamlessly into the footage. */
+@theme inline {
+  --color-cream: var(--stage-bg);
+}
+@theme {
+  --color-cream-deep: #eae0d0;
+  --color-espresso: #2a1b14;
+  --color-espresso-soft: #5b4637;
+  --color-terracotta: #a85537;
+  --color-gold: #c59b5f;
+  --font-display: var(--font-display-active), 'Cormorant Garamond', Georgia, serif;
+  --font-body: var(--font-body-active), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ease-pour: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Script-specific font stacks: <html data-script="khmer"> etc. (variables are defined in lib/fonts.ts) */
+:root {
+  --font-display-active: var(--font-cormorant);
+  --font-body-active: var(--font-jakarta);
+  /* page background; the scroll stage overrides it with the colour sampled from the video frames */
+  --stage-bg: #f4ede3;
+}
+html[data-script='khmer'] { --font-display-active: var(--font-khmer); --font-body-active: var(--font-khmer); }
+html[data-script='myanmar'] { --font-display-active: var(--font-myanmar); --font-body-active: var(--font-myanmar); }
+html[data-script='thai'] { --font-display-active: var(--font-thai); --font-body-active: var(--font-thai); }
+html[data-script='lao'] { --font-display-active: var(--font-lao); --font-body-active: var(--font-lao); }
+html[data-script='korean'] { --font-display-active: var(--font-kr); --font-body-active: var(--font-kr); }
+html[data-script='japanese'] { --font-display-active: var(--font-jp); --font-body-active: var(--font-jp); }
+
+html {
+  background: var(--stage-bg);
+  color: var(--color-espresso);
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-body);
+  background: var(--stage-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Lenis smooth-scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+::selection { background: var(--color-terracotta); color: var(--stage-bg); }
+:focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: 3px; border-radius: 4px; }
+
+@layer components {
+  .eyebrow {
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-terracotta;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition duration-300;
+  }
+  .btn-primary { @apply bg-espresso text-cream hover:bg-terracotta; }
+  .btn-ghost { @apply border border-espresso/30 text-espresso hover:border-espresso hover:bg-espresso/5; }
+  .section { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.9s var(--ease-pour) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  * { scroll-behavior: auto !important; }
+}

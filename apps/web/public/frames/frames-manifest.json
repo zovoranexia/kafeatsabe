@@ -1,0 +1,17 @@
+{
+  "totalFrames": 200,
+  "desktop": {
+    "width": 1280,
+    "height": 720,
+    "dir": "/frames/desktop"
+  },
+  "mobile": {
+    "width": 720,
+    "height": 406,
+    "dir": "/frames/mobile"
+  },
+  "backgroundColor": "#EBE7D6",
+  "fps": 6.658,
+  "extension": "webp",
+  "pad": 4
+}

@@ -1,0 +1,285 @@
+// Kafe Atsabe — PostgreSQL schema.
+// All DateTime columns are TIMESTAMPTZ (stored as UTC). Display formatting is done in Asia/Dili by the clients.
+// Localized free-text fields (menu names, event titles, …) are JSONB maps { "en": "...", "tet": "...", … }
+// and fall back to "en" when a locale is missing. Static UI copy lives in `UiTranslation` rows.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────────────────── RBAC ─────────────────────────
+
+model Role {
+  id          String           @id @default(cuid())
+  name        String           @unique
+  description String?
+  isSystem    Boolean          @default(false)
+  permissions RolePermission[]
+  users       User[]
+  createdAt   DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime         @updatedAt @db.Timestamptz(3)
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  /// "resource:action", e.g. "menu:update"
+  key         String           @unique
+  resource    String
+  action      String
+  description String?
+  roles       RolePermission[]
+
+  @@index([resource])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model User {
+  id              String       @id @default(cuid())
+  email           String       @unique
+  name            String
+  passwordHash    String
+  isActive        Boolean      @default(true)
+  preferredLocale String       @default("en")
+  lastLoginAt     DateTime?    @db.Timestamptz(3)
+  roleId          String
+  role            Role         @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  handledInquiries Inquiry[]   @relation("InquiryHandler")
+  auditLogs       AuditLog[]
+  media           MediaAsset[]
+  createdAt       DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime     @updatedAt @db.Timestamptz(3)
+
+  @@index([roleId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  /// Kept so the trail survives user deletion
+  userEmail  String?
+  action     String
+  resource   String
+  resourceId String?
+  meta       Json?
+  ip         String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@index([resource, resourceId])
+  @@index([userId])
+}
+
+// ───────────────────────── Scroll scenes + i18n ─────────────────────────
+
+enum SceneAlignment {
+  SPLIT
+  LEFT
+  RIGHT
+  CENTER
+}
+
+model ScrollScene {
+  id           String             @id @default(cuid())
+  sceneOrder   Int                @unique
+  startPercent Int
+  endPercent   Int
+  alignment    SceneAlignment
+  isActive     Boolean            @default(true)
+  translations SceneTranslation[]
+  createdAt    DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime           @updatedAt @db.Timestamptz(3)
+}
+
+model SceneTranslation {
+  id        String      @id @default(cuid())
+  sceneId   String
+  scene     ScrollScene @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  locale    String
+  /// eyebrow, title / titleLeft+titleRight, subtitle, body, metadata, scrollCue, cards[], primaryCta, secondaryCta, infoBar
+  content   Json
+  updatedAt DateTime    @updatedAt @db.Timestamptz(3)
+
+  @@unique([sceneId, locale])
+  @@index([locale])
+}
+
+/// Static UI copy (navigation, footer, pillars, form labels, …) — one row per locale + key.
+model UiTranslation {
+  id        String   @id @default(cuid())
+  locale    String
+  key       String
+  value     String
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([locale, key])
+  @@index([locale])
+}
+
+// ───────────────────────── Media + settings ─────────────────────────
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+  DOCUMENT
+}
+
+model MediaAsset {
+  id           String    @id @default(cuid())
+  kind         MediaKind
+  title        String
+  url          String
+  fileName     String?
+  mimeType     String?
+  sizeBytes    Int?
+  width        Int?
+  height       Int?
+  alt          Json?
+  uploadedById String?
+  uploadedBy   User?     @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([kind])
+}
+
+/// Key/value site configuration: "contact", "hours", "frames" (scroll-stage overrides), "social".
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ───────────────────────── Menu ─────────────────────────
+
+model MenuCategory {
+  id        String     @id @default(cuid())
+  slug      String     @unique
+  name      Json
+  sortOrder Int        @default(0)
+  isActive  Boolean    @default(true)
+  items     MenuItem[]
+  createdAt DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime   @updatedAt @db.Timestamptz(3)
+}
+
+model MenuItem {
+  id          String       @id @default(cuid())
+  categoryId  String
+  category    MenuCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  slug        String       @unique
+  name        Json
+  description Json?
+  /// USD
+  price       Decimal      @db.Decimal(8, 2)
+  imageUrl    String?
+  isAvailable Boolean      @default(true)
+  isFeatured  Boolean      @default(false)
+  sortOrder   Int          @default(0)
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @db.Timestamptz(3)
+
+  @@index([categoryId])
+}
+
+// ───────────────────────── Events, locations, business ─────────────────────────
+
+model Event {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       Json
+  description Json?
+  startsAt    DateTime  @db.Timestamptz(3)
+  endsAt      DateTime? @db.Timestamptz(3)
+  venue       String?
+  imageUrl    String?
+  isPublished Boolean   @default(false)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([startsAt])
+}
+
+model Location {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      Json
+  address   String
+  city      String   @default("Dili")
+  country   String   @default("Timor-Leste")
+  phone     String?
+  whatsapp  String?
+  email     String?
+  latitude  Float?
+  longitude Float?
+  mapUrl    String?
+  /// Opening hours text per locale (optional); the live status always uses the Asia/Dili schedule
+  hoursNote Json?
+  isPrimary Boolean  @default(false)
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+model BusinessService {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       Json
+  description Json
+  icon        String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ───────────────────────── Inquiries ─────────────────────────
+
+enum InquiryType {
+  CONTACT
+  WHOLESALE
+  EXPORT
+}
+
+enum InquiryStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  SPAM
+}
+
+model Inquiry {
+  id           String        @id @default(cuid())
+  type         InquiryType   @default(CONTACT)
+  name         String
+  email        String
+  phone        String?
+  company      String?
+  country      String?
+  message      String
+  locale       String        @default("en")
+  status       InquiryStatus @default(NEW)
+  internalNote String?
+  handledById  String?
+  handledBy    User?         @relation("InquiryHandler", fields: [handledById], references: [id], onDelete: SetNull)
+  ipAddress    String?
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@index([type])
+}
