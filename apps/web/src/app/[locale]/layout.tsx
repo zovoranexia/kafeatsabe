@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { LOCALES, LOCALE_CODES, LOCALE_MAP, isLocale } from '@kafe/shared';
 import '../globals.css';
+import { BackToTop } from '@/components/BackToTop';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { SmoothScroll } from '@/components/SmoothScroll';
@@ -63,6 +64,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <Navbar />
             <main id="main">{children}</main>
             <Footer locale={locale} boot={boot} t={t} />
+            <BackToTop />
           </SmoothScroll>
         </I18nProvider>
       </body>

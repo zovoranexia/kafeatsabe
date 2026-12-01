@@ -18,6 +18,7 @@ export const pt: UiDictionary = {
   'common.loading': 'A carregar…',
   'common.backHome': 'Voltar ao início',
   'common.notFound': 'Não foi possível encontrar esta página.',
+  'common.backToTop': 'Voltar ao topo',
 
   // Café status badge
   'status.open': 'Aberto agora',

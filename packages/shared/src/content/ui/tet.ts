@@ -18,6 +18,7 @@ export const tet: UiDictionary = {
   'common.loading': 'Karga…',
   'common.backHome': 'Fila ba pájina uluk',
   'common.notFound': 'Pájina ne’e la hetan.',
+  'common.backToTop': 'Fila ba leten',
 
   // Café status badge
   'status.open': 'Loke agora',

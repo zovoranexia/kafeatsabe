@@ -16,6 +16,7 @@ export const vi: UiDictionary = {
   'common.loading': 'Đang tải…',
   'common.backHome': 'Về trang chủ',
   'common.notFound': 'Không tìm thấy trang này.',
+  'common.backToTop': 'Lên đầu trang',
 
   'status.open': 'Đang mở cửa',
   'status.closed': 'Đã đóng cửa',

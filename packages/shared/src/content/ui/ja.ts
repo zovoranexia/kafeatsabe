@@ -16,6 +16,7 @@ export const ja: UiDictionary = {
   'common.loading': '読み込み中…',
   'common.backHome': 'ホームに戻る',
   'common.notFound': 'ページが見つかりませんでした。',
+  'common.backToTop': 'ページの先頭へ',
 
   'status.open': '営業中',
   'status.closed': '営業時間外',

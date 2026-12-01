@@ -18,6 +18,7 @@ export const km: UiDictionary = {
   'common.loading': 'កំពុងផ្ទុក…',
   'common.backHome': 'ត្រឡប់ទៅទំព័រដើម',
   'common.notFound': 'រកមិនឃើញទំព័រនេះទេ។',
+  'common.backToTop': 'ត្រឡប់ទៅខាងលើ',
 
   // Café status badge
   'status.open': 'កំពុងបើក',

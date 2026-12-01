@@ -16,6 +16,7 @@ export const lo: UiDictionary = {
   'common.loading': 'ກຳລັງໂຫຼດ…',
   'common.backHome': 'ກັບຄືນໜ້າຫຼັກ',
   'common.notFound': 'ບໍ່ພົບໜ້ານີ້.',
+  'common.backToTop': 'ກັບຂຶ້ນເທິງ',
 
   'status.open': 'ເປີດໃຫ້ບໍລິການ',
   'status.closed': 'ປິດແລ້ວ',

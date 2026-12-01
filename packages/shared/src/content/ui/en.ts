@@ -21,6 +21,7 @@ export const en = {
   'common.loading': 'Loading…',
   'common.backHome': 'Back to home',
   'common.notFound': 'This page could not be found.',
+  'common.backToTop': 'Back to top',
 
   // Café status badge (Asia/Dili time)
   'status.open': 'Open now',

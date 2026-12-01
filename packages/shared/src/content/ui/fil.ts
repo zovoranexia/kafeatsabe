@@ -18,6 +18,7 @@ export const fil: UiDictionary = {
   'common.loading': 'Naglo-load…',
   'common.backHome': 'Bumalik sa home',
   'common.notFound': 'Hindi mahanap ang pahinang ito.',
+  'common.backToTop': 'Bumalik sa itaas',
 
   // Café status badge
   'status.open': 'Bukas ngayon',

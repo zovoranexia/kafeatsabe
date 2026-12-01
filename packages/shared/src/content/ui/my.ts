@@ -16,6 +16,7 @@ export const my: UiDictionary = {
   'common.loading': 'ဖွင့်နေသည်…',
   'common.backHome': 'ပင်မစာမျက်နှာသို့ ပြန်သွားရန်',
   'common.notFound': 'ဤစာမျက်နှာကို ရှာမတွေ့ပါ။',
+  'common.backToTop': 'အပေါ်သို့ ပြန်သွားရန်',
 
   'status.open': 'ယခု ဖွင့်ထားသည်',
   'status.closed': 'ပိတ်ထားသည်',

@@ -308,7 +308,7 @@ function PinnedStage({ scenes, manifest, backgroundColor, heightVh }: Props) {
           <button
             type="button"
             onClick={skip}
-            className="absolute bottom-5 right-5 z-20 rounded-full border border-espresso/25 bg-cream/70 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-espresso backdrop-blur transition hover:border-espresso max-sm:hidden"
+            className="absolute bottom-5 left-5 z-20 rounded-full border border-espresso/25 bg-cream/70 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-espresso backdrop-blur transition hover:border-espresso max-sm:hidden"
           >
             {t('scene.skip')} →
           </button>

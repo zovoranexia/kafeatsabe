@@ -16,6 +16,7 @@ export const th: UiDictionary = {
   'common.loading': 'กำลังโหลด…',
   'common.backHome': 'กลับสู่หน้าแรก',
   'common.notFound': 'ไม่พบหน้าที่คุณต้องการ',
+  'common.backToTop': 'กลับขึ้นด้านบน',
 
   'status.open': 'เปิดให้บริการ',
   'status.closed': 'ปิดแล้ว',

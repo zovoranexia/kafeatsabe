@@ -16,6 +16,7 @@ export const ko: UiDictionary = {
   'common.loading': '불러오는 중…',
   'common.backHome': '홈으로 돌아가기',
   'common.notFound': '페이지를 찾을 수 없습니다.',
+  'common.backToTop': '맨 위로',
 
   'status.open': '영업 중',
   'status.closed': '영업 종료',

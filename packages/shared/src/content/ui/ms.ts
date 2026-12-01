@@ -18,6 +18,7 @@ export const ms: UiDictionary = {
   'common.loading': 'Memuatkan…',
   'common.backHome': 'Kembali ke laman utama',
   'common.notFound': 'Halaman ini tidak ditemui.',
+  'common.backToTop': 'Kembali ke atas',
 
   // Café status badge
   'status.open': 'Dibuka sekarang',
